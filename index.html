@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Equal Ground — Advocacy for Racial & Gender Equality</title>
+  <meta name="description" content="Equal Ground combines articles, video interviews and social media voices to advocate for racial and gender equality."/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div id="readingProgress"></div>
+
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="logo-mark">EG</div>
+    <span>Equal Ground</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#voices">Voices</a></li>
+    <li><a href="#act">Take Action</a></li>
+  </ul>
+  <a href="#act" class="nav-cta">Act Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#articles" onclick="closeMobileMenu()">Articles</a>
+  <a href="#videos" onclick="closeMobileMenu()">Videos</a>
+  <a href="#social" onclick="closeMobileMenu()">Social</a>
+  <a href="#voices" onclick="closeMobileMenu()">Voices</a>
+  <a href="#act" onclick="closeMobileMenu()">Take Action</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span>Active Campaign — Join the Movement</div>
+    <h1>Justice Is Not<br/><em>Optional.</em></h1>
+    <p>Equal Ground brings together stories, video interviews, and voices from the frontlines of racial and gender equality — because change demands more than silence.</p>
+    <div class="hero-btns">
+      <a href="#articles" class="btn-primary">Read the Stories</a>
+      <a href="#videos" class="btn-outline">Watch Interviews</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number" data-target="2400000" data-bar="82">0</span>
+      <div class="stat-label">Petition signatures</div>
+      <div class="stat-bar"><div class="stat-bar-fill" data-width="82"></div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" data-target="184" data-bar="65">0</span>
+      <div class="stat-label">Stories published</div>
+      <div class="stat-bar"><div class="stat-bar-fill" data-width="65"></div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" data-target="63" data-bar="70">0</span>
+      <div class="stat-label">Countries represented</div>
+      <div class="stat-bar"><div class="stat-bar-fill" data-width="70"></div></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" data-target="91" data-bar="55">0</span>
+      <div class="stat-label">Partner organizations</div>
+      <div class="stat-bar"><div class="stat-bar-fill" data-width="55"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLES -->
+<section class="articles-section" id="articles">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Editorial</span>
+      <h2 class="section-title">Stories That Matter</h2>
+      <p class="section-sub">Investigative pieces, personal testimonials, and data-driven analysis on the issues shaping our world.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="articleSearch" placeholder="Search articles…" oninput="filterArticles()"/>
+      </div>
+      <button class="filter-btn active" data-cat="all" onclick="setFilter(this,'all')">All</button>
+      <button class="filter-btn" data-cat="racial" onclick="setFilter(this,'racial')">Racial Justice</button>
+      <button class="filter-btn" data-cat="gender" onclick="setFilter(this,'gender')">Gender Equality</button>
+      <button class="filter-btn" data-cat="policy" onclick="setFilter(this,'policy')">Policy</button>
+      <button class="filter-btn" data-cat="community" onclick="setFilter(this,'community')">Community</button>
+    </div>
+    <div class="articles-grid" id="articlesGrid"></div>
+  </div>
+</section>
+
+<!-- VIDEO HUB -->
+<section style="background:#f8f9fc;padding:5.5rem 5% 0" id="videos">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Video Interviews</span>
+      <h2 class="section-title">Hear Their Voices</h2>
+      <p class="section-sub">Click any video to play it directly. TED talks, UN speeches, and expert interviews on racial and gender equality.</p>
+    </div>
+    <div class="video-cat-tabs reveal" id="videoCatTabs">
+      <button class="filter-btn active" data-vcat="all" onclick="setVideoFilter(this,'all')">All Videos</button>
+      <button class="filter-btn" data-vcat="racial" onclick="setVideoFilter(this,'racial')">Racial Justice</button>
+      <button class="filter-btn" data-vcat="gender" onclick="setVideoFilter(this,'gender')">Gender Equality</button>
+      <button class="filter-btn" data-vcat="diversity" onclick="setVideoFilter(this,'diversity')">Diversity & Bias</button>
+    </div>
+  </div>
+</section>
+<div class="video-player-section">
+  <div class="video-player-inner">
+    <div class="video-player-layout" id="videoPlayerLayout">
+      <div>
+        <div class="main-player" id="mainPlayer">
+          <div class="main-player-placeholder" id="playerPlaceholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+            <span style="font-size:.9rem;color:#9ca3af">Select a video to play</span>
+          </div>
+          <iframe id="mainIframe" src="" allow="autoplay;encrypted-media" allowfullscreen title="Video player" style="display:none;width:100%;height:100%;border:none"></iframe>
+        </div>
+        <div class="player-info" id="playerInfo" style="display:none">
+          <div class="player-title" id="playerTitle"></div>
+          <div class="player-meta" id="playerMeta"></div>
+          <div class="player-desc" id="playerDesc"></div>
+        </div>
+      </div>
+      <div class="video-playlist" id="videoPlaylist"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL WALL -->
+<section class="social-section" id="social" style="background:#fff">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Social Media</span>
+      <h2 class="section-title">The Conversation Happening Now</h2>
+      <p class="section-sub">Real posts from leading advocacy organizations and activists around the world.</p>
+    </div>
+    <div class="social-tabs" id="socialTabs">
+      <button class="social-tab active" data-filter="all">All Posts</button>
+      <button class="social-tab" data-filter="twitter">Twitter / X</button>
+      <button class="social-tab" data-filter="instagram">Instagram</button>
+    </div>
+    <div class="social-grid" id="socialGrid"></div>
+  </div>
+</section>
+
+<!-- QUOTES CAROUSEL -->
+<section class="quotes-section" id="voices">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <span class="section-tag">Powerful Voices</span>
+      <h2 class="section-title">Words That Changed History</h2>
+      <p class="section-sub">Quotes from activists, scholars, and leaders who shaped the fight for equality.</p>
+    </div>
+    <div class="quote-carousel reveal">
+      <div class="quote-track" id="quoteTrack"></div>
+    </div>
+    <div class="carousel-controls" id="carouselDots"></div>
+  </div>
+</section>
+
+<!-- POLL -->
+<section class="poll-section">
+  <div class="section-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center" class="reveal">
+      <div>
+        <span class="section-tag">Community Poll</span>
+        <h2 class="section-title">Your Voice Matters</h2>
+        <p class="section-sub">Tell us which issue you feel deserves the most urgent attention. Results are live.</p>
+      </div>
+      <div class="poll-card" id="pollCard">
+        <div class="poll-question">Which equality issue needs the most urgent action right now?</div>
+        <div id="pollOptions"></div>
+        <div class="poll-total" id="pollTotal"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACT NOW -->
+<section id="act" style="background:#f8f9fc;padding:5.5rem 5%">
+  <div class="section-inner">
+    <div class="section-header center reveal">
+      <span class="section-tag">Take Action</span>
+      <h2 class="section-title">Turn Awareness Into Action</h2>
+      <p class="section-sub">Reading is the first step. Here's how you can make a real-world difference today.</p>
+    </div>
+    <div class="action-grid" id="actionGrid"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="newsletter-inner reveal">
+    <span class="section-tag">Stay Informed</span>
+    <h2>Don't Miss a Story</h2>
+    <p>Join 45,000+ readers who get our weekly digest of the most important articles, videos, and action opportunities.</p>
+    <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+      <input type="email" id="emailInput" placeholder="Your email address" required/>
+      <button type="submit" class="btn-primary" id="subBtn">Subscribe Free</button>
+    </form>
+    <p class="newsletter-note">No spam. Unsubscribe anytime. We respect your privacy.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo footer-logo" style="text-decoration:none">
+        <div class="logo-mark footer-logo-mark">EG</div>
+        <span class="footer-logo" style="color:#fff;font-weight:700">Equal Ground</span>
+      </a>
+      <p>An open platform for racial and gender equality advocacy, combining journalism, video, and community action.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#social">Social Wall</a></li>
+        <li><a href="#act">Take Action</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Topics</h4>
+      <ul>
+        <li><a href="#articles">Racial Justice</a></li>
+        <li><a href="#articles">Gender Equality</a></li>
+        <li><a href="#articles">Policy & Law</a></li>
+        <li><a href="#articles">Community Voices</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Organizations</h4>
+      <ul>
+        <li><a href="https://naacp.org" target="_blank">NAACP</a></li>
+        <li><a href="https://unwomen.org" target="_blank">UN Women</a></li>
+        <li><a href="https://colorofchange.org" target="_blank">Color of Change</a></li>
+        <li><a href="https://www.heforshe.org" target="_blank">HeForShe</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Equal Ground. Advocating for equality as a human right.</span>
+    <div class="footer-social">
+      <a href="https://twitter.com" target="_blank" aria-label="Twitter">𝕏</a>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram">📸</a>
+      <a href="https://youtube.com" target="_blank" aria-label="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
